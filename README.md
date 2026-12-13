@@ -14,28 +14,6 @@ This Kotlin Android Studio exercise uses Jetpack Compose, Material 3, Firebase A
 3. Enable Authentication → Sign-in method → Anonymous. Create the default Cloud Firestore database in production mode and select a region.
 4. In Firestore → Rules, publish these rules only in the isolated exercise project.
 
-~~~js
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    match /customers/{id} {
-      allow read: if request.auth != null;
-      allow create: if request.auth != null
-        && request.resource.data.keys().hasOnly(['id','name','location','balance'])
-        && request.resource.data.id is int
-        && request.resource.data.id > 0
-        && string(request.resource.data.id) == id
-        && request.resource.data.name is string
-        && request.resource.data.name.size() > 0
-        && request.resource.data.location is string
-        && request.resource.data.location.size() > 0
-        && request.resource.data.balance is float
-        && request.resource.data.balance > 0
-        && request.resource.data.balance <= 1.7976931348623157e308;
-    }
-  }
-}
-~~~
 
 All authenticated users, including anonymous users, can read and add shared records. Updates and deletes are denied. Use fictional data only. These rules do not provide per-user isolation.
 

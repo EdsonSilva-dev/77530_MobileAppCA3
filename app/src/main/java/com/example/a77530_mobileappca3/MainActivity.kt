@@ -44,7 +44,7 @@ private enum class Page(val title: String, val parent: Page? = null) {
     ADD("Add Customer", ONE),
     CHECK("Balance Validation", ONE),
     TOTAL("Total Balance", ONE),
-    TESTS("JUnit Tests", ONE),
+
     LIVE("Real-Time Sensor", TWO),
     CAPTURE("Capture & Average", TWO)
 }
@@ -76,13 +76,7 @@ private fun TrainingApp() {
                         }
                         Page.DATABASE, Page.TOTAL -> Customers(page == Page.TOTAL)
                         Page.ADD, Page.CHECK -> CustomerForm(page == Page.ADD)
-                        Page.TESTS -> {
-                            Text("BalanceValidatorTest checks that balances are finite numbers above zero.")
-                            Text("Valid: 100, 50.50, 0.01")
-                            Text("Invalid: -100, 0, abc, blank input, NaN and Infinity")
-                            Text("In Android Studio, open app/src/test/java and find BalanceValidatorTest. Right-click the class and choose Run 'BalanceValidatorTest'.")
-                            Text("This screen explains the tests. Run them to see results.")
-                        }
+
                         Page.LIVE -> SensorScreen()
                         Page.CAPTURE -> SensorScreen(values)
                     }
